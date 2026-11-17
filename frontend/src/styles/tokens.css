@@ -1,0 +1,34 @@
+/* Shared semantic tokens for Tailwind utilities and authored CSS. */
+@theme {
+  --color-canvas: #f8f7f4;
+  --color-surface: #ffffff;
+  --color-ink: #202125;
+  --color-muted: #5d606b;
+  --color-line: #dededb;
+  --color-accent: #4338ca;
+  --color-accent-hover: #3730a3;
+  --color-accent-soft: #eeedff;
+  --font-sans: 'Segoe UI', system-ui, sans-serif;
+  --font-mono: Consolas, 'Liberation Mono', monospace;
+  --text-caption: 0.75rem;
+  --text-body: 1rem;
+  --text-lead: 1.125rem;
+  --text-display: clamp(2.75rem, 7vw, 5.5rem);
+  --spacing: 0.25rem;
+  --spacing-gutter: clamp(1.25rem, 5vw, 4rem);
+  --spacing-section: clamp(3.5rem, 8vw, 7rem);
+  --radius-control: 0.5rem;
+  --radius-panel: 1rem;
+  --container-content: 72rem;
+}
+:root {
+  --motion-fast: 160ms;
+  --button-primary-bg: var(--color-accent);
+  --button-primary-text: var(--color-surface);
+  --button-quiet-bg: transparent;
+  --button-quiet-text: var(--color-ink);
+  --badge-accent-bg: var(--color-accent-soft);
+  --badge-accent-text: var(--color-accent);
+  --badge-neutral-bg: var(--color-canvas);
+  --badge-neutral-text: var(--color-muted);
+}
