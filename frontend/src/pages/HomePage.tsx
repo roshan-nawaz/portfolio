@@ -1,6 +1,7 @@
 import { HeroSection } from '../components/organisms/HeroSection'
 import { SectionHeading } from '../components/molecules/SectionHeading'
 import { Badge } from '../components/atoms/Badge'
+import { Link } from 'react-router-dom'
 
 export function HomePage() {
   return (
@@ -13,6 +14,9 @@ export function HomePage() {
           <h3 className="mt-4 text-xl font-semibold">The first case study starts here.</h3>
           <p className="mt-3 max-w-xl leading-relaxed text-muted">Project details are awaiting approved content. There are no published projects or resume downloads yet.</p>
         </div>
+        <Link to="/projects" className="mt-6 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
+          View the projects page
+        </Link>
       </section>
       <section id="approach" aria-labelledby="approach-heading" className="border-t border-line py-section">
         <SectionHeading id="approach-heading" eyebrow="02 / The approach" title="Clarity at every layer." description="This project is being built incrementally to explore React, system design, AWS, and production engineering." />

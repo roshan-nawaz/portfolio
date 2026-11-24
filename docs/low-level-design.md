@@ -91,7 +91,7 @@ frontend/src/
     molecules/             # SectionHeading
     organisms/             # Navbar, HeroSection
     templates/             # RootLayout
-  pages/                   # HomePage, NotFoundPage
+  pages/                   # HomePage, ProjectsPage, NotFoundPage
   hooks/                   # Future stateful application orchestration
   services/                # Future HTTP transport and API mapping
   context/                 # Future shared state, only when needed
@@ -130,7 +130,7 @@ Atoms, molecules, organisms, and templates receive data and callbacks as props. 
 
 Pages obtain application data from hooks or approved build data and pass it downward. Services own HTTP details, DTO mapping, timeouts, and transport errors. Hooks own loading/error state and application workflows. Context is reserved for state that actually needs multiple distant consumers. Shared TypeScript interfaces represent application records; each reusable component declares an exported prop interface, using `import type` for type-only imports. Components without props need no empty interface.
 
-`App` mounts BrowserRouter and routes `/` to HomePage and `*` to NotFoundPage. It injects Outlet into RootLayout's `children`, keeping the template independent of routing and data loading. Navigation is passed as typed data. Native anchor navigation supports homepage sections, including from the not-found route.
+`App` mounts BrowserRouter and routes `/` to HomePage, `/projects` to ProjectsPage, and `*` to NotFoundPage. It injects Outlet into RootLayout's `children`, keeping the template independent of routing and data loading. Navigation is passed as typed data. Navbar retains native anchors; page-level Link components provide client-side transitions between HomePage and ProjectsPage. Native anchor navigation also supports homepage sections from other routes.
 
 ### Components implemented in Sprint 1
 
@@ -143,6 +143,7 @@ Pages obtain application data from hooks or approved build data and pass it down
 | Organism | HeroSection | Introduction and section link; typed props, composition, semantic landmarks |
 | Template | RootLayout | Shared header/main/footer and skip link; `ReactNode` children as a layout slot, navigation data passed down |
 | Page | HomePage | Populates the page with project-scope copy and honest empty states; fragments and composition, no invented owner data |
+| Page | ProjectsPage | Follow-up routing example: projects introduction and empty state, reusing Badge/SectionHeading, with a client-side Link home; no backend calls or invented project data |
 | Page | NotFoundPage | Unknown-route fallback and home link; declarative routing and client navigation |
 
 Projects, experience, resume, and social links await approved owner content; no fake project cards or download buttons are shown. ErrorBoundary, portfolio-detail components, and chat components are deferred to the increments that need them.

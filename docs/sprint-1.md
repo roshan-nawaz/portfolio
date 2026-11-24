@@ -58,6 +58,10 @@ Installation note: the existing npm lockfile is incomplete for the current resol
 
 ## Verification results
 
+Follow-up learning increment: added `pages/ProjectsPage.tsx`, registered `path="projects"` in App under the shared layout, and added navigation from the Navbar and homepage. ProjectsPage reuses Badge and SectionHeading and returns home using Link. It shows an empty state until approved project data is available; no extra component layer, state, or API service is needed.
+
+Follow-up verification: ESLint and the TypeScript/Vite production build passed after restoring the missing local Rolldown Windows binary. No dependency manifest or lockfile edits were made for this increment; existing user lockfile changes were preserved. Browser interaction checks remain manual.
+
 - Local packages restored with `--no-save --package-lock=false`; no manifest or lockfile edits. npm reported 11 high-severity audit findings; dependency remediation is deferred rather than applying automatic fixes.
 - ESLint passed, including architecture restrictions.
 - TypeScript and Vite production build passed. The local installation resolved Vite 8.3.8 within the declared range; this is not an exact-lockfile verification.
